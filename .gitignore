@@ -1,0 +1,20 @@
+# Performance-critical exclusion
+checkpoints/
+data/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Temporary and local logs
+/tmp/
+inspect_ckpt.py
+inspect_tmp.py
+verify_data.py
+MASTER_PROMPT.md
