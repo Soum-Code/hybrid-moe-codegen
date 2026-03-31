@@ -2,7 +2,7 @@
 
 This project implements a state-of-the-art **Hybrid Conv-Transformer Model** with **Sparse Mixture of Experts (MoE)** and **TurboQuant** quantization for efficient AI code generation.
 
-## 🧠 Model Architecture (v2)
+## Model Architecture (v2)
 The model uses a deep 12-layer architecture specifically optimized for code syntax and logic:
 - **12 Transformer Layers**: Doubled depth for better reasoning and long-range dependency capture.
 - **Sparse Mixture of Experts (MoE)**: 
@@ -14,14 +14,14 @@ The model uses a deep 12-layer architecture specifically optimized for code synt
 - **Causal Local 1D Convolutions**: Interleaved depthwise convolutions to capture local syntax patterns.
 - **BPE Tokenization**: Powered by `tiktoken` (GPT-2 encoding) with a 50,304 vocab size.
 
-## ✨ High-Performance Features
+## High-Performance Features
 - **Modern CPU AMP**: Uses **Bfloat16** mixed precision on CPU for significant speedups without accuracy loss.
 - **TurboQuant Integration**: 4-bit quantized training and inference for MoE layers.
 - **Multi-Language Support**: Pre-configured for Python, JavaScript, and Go.
 - **Training Resilience**: Automatic periodic checkpointing every 100 steps to prevent data loss.
 - **Advanced Decoding**: Supports Greedy, Top-K, Temperature sampling, and Beam Search.
 
-## 📂 File Structure
+## File Structure
 - `model.py`: Core architecture (RoPE, MoE, Hybrid Blocks).
 - `turboquant.py`: Implementation of 4-bit Online Vector Quantization.
 - `config.py`: Centralized hyperparameters and feature flags.
@@ -30,7 +30,7 @@ The model uses a deep 12-layer architecture specifically optimized for code synt
 - `api.py`: FastAPI backend for remote generation.
 - `app.py`: Streamlit dashboard for interactive testing and monitoring.
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Requirements
 ```bash
@@ -48,7 +48,7 @@ python train.py
 streamlit run app.py
 ```
 
-## 🛠️ Configuration Defaults
+## Configuration Defaults
 
 | Parameter | Value |
 |---|---|
