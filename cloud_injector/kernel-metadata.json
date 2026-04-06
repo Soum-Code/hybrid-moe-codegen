@@ -1,0 +1,10 @@
+{
+    "id": "somnath26/qwen-coder-reasoning-3b",
+    "title": "Qwen Coder Reasoning 3B",
+    "code_file": "train_aot_moe_cloud.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": "true",
+    "enable_gpu": "true",
+    "enable_internet": "true"
+}

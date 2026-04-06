@@ -1,0 +1,296 @@
+/* Base Reset & Variables */
+:root {
+    --bg-base: #06080F;
+    --card-bg: rgba(15, 23, 42, 0.4);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --accent-blue: #00c6ff;
+    --accent-glow: #0072ff;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --error-red: #ef4444;
+    --success-green: #10b981;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    overflow: hidden; /* No page scroll! */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+/* Glass Header */
+.glass-header {
+    height: 60px;
+    background: rgba(10, 15, 30, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo h1 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+.pulse {
+    width: 8px;
+    height: 8px;
+    background-color: var(--success-green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--success-green);
+    animation: pulsate 2s infinite ease-out;
+}
+@keyframes pulsate {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Workspace Grid Layout */
+.workspace {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    padding: 1rem;
+    gap: 1rem;
+}
+
+.pane {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Left Pane fixed width */
+.left-pane {
+    width: 400px;
+    flex-shrink: 0;
+}
+
+/* Right Pane fluid width */
+.right-pane {
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Glass Containers */
+.glass-container {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1rem;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+}
+
+.pane-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+.pane-header h2 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+}
+.panel-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Select & Textarea */
+.glass-select {
+    background: rgba(0,0,0,0.3);
+    color: white;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+}
+textarea {
+    flex: 1;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    padding: 1rem;
+    resize: none;
+    outline: none;
+    transition: 0.3s;
+}
+textarea:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 15px rgba(0, 198, 255, 0.2);
+}
+
+/* Futuristic Buttons */
+.premium-button {
+    height: 50px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-glow));
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.premium-button:hover {
+    box-shadow: 0 0 20px rgba(0, 198, 255, 0.4);
+    transform: translateY(-2px);
+}
+.premium-button:active {
+    transform: translateY(1px);
+}
+
+.icon-button {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: 500;
+}
+.icon-button:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Loader Animation */
+.btn-loader {
+    display: none;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+.btn-loading .btn-text { display: none; }
+.btn-loading .btn-loader { display: block; }
+
+/* Right Pane specific */
+.output-container {
+    flex: 2;
+    overflow: hidden; /* PrimsJS handles code scroll naturally */
+}
+.sandbox-container, .healer-container {
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Empty State */
+.empty-state {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.9rem;
+    border: 1px dashed var(--card-border);
+    border-radius: 8px;
+}
+
+/* Code & Terminal Wrappers */
+pre[class*="language-"] {
+    margin: 0 !important;
+    border-radius: 8px !important;
+    background: rgba(0, 0, 0, 0.4) !important;
+    flex: 1;
+    overflow-y: auto !important;
+}
+
+.terminal {
+    flex: 1;
+    background: #000;
+    border-radius: 8px;
+    padding: 1rem;
+    overflow-y: auto;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+}
+#sandboxOutput {
+    color: #cbd5e1;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.badge-success { background: rgba(16, 185, 129, 0.2); color: var(--success-green); }
+.badge-error { background: rgba(239, 68, 68, 0.2); color: var(--error-red); }
+.badge-loading { background: rgba(255, 255, 255, 0.1); color: white; animation: pulse 1.5s infinite; }

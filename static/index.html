@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid MoE Code Generator</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Prism.js CSS for Syntax Highlighting (Dark Theme) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Floating Glass Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#paint0_linear)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="url(#paint1_linear)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="url(#paint2_linear)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="paint0_linear" x1="2" y1="2" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#00C6FF"/>
+                            <stop offset="1" stop-color="#0072FF"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Neural Engine</h1>
+            </div>
+            <div class="status-indicator">
+                <span class="pulse"></span> <span id="modelStatus" style="font-weight: 600;">Initializing...</span>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="workspace">
+            <!-- Left Pane: Input Directive -->
+            <section class="pane left-pane">
+                <div class="pane-header">
+                    <h2>Input Directive</h2>
+                    <select id="languageSelector" class="glass-select">
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="go">Go</option>
+                    </select>
+                </div>
+                <!-- Textarea -->
+                <textarea id="instructionInput" placeholder="Define desired logic structure here... e.g. Write a python script to validate JWTs." spellcheck="false"></textarea>
+                
+                <!-- Action Button -->
+                <button id="generateBtn" class="premium-button">
+                    <span class="btn-text">Invoke Generation</span>
+                    <div class="btn-loader" id="generateLoader"></div>
+                </button>
+            </section>
+
+            <!-- Right Pane: Output & Sandbox -->
+            <section class="pane right-pane">
+                <!-- Top Section: Model Output -->
+                <div class="output-container glass-container">
+                    <div class="panel-header">
+                        <h2>Synthesized Output</h2>
+                        <button id="executeBtn" class="icon-button" style="display:none;" title="Send to Secure Sandbox">
+                            ⚡ Execute Sandbox
+                        </button>
+                    </div>
+                    <!-- Empty State Graphic -->
+                    <div id="outputEmpty" class="empty-state">
+                        <p>Awaiting structural directive...</p>
+                    </div>
+                    <!-- Real Code -->
+                    <pre id="outputCodeWrapper" style="display:none;" class="language-python"><code id="outputCode" class="language-python"></code></pre>
+                </div>
+
+                <!-- Bottom Section: Execution Sandbox -->
+                <div id="sandboxWrapper" class="sandbox-container glass-container" style="display:none;">
+                    <div class="panel-header">
+                        <h2 class="sandbox-title">💻 Terminal Sandbox</h2>
+                        <span id="sandboxBadge" class="badge"></span>
+                    </div>
+                    <div class="terminal">
+                        <pre id="sandboxOutput"></pre>
+                    </div>
+                </div>
+
+                <!-- Hidden Section: Auto-Healer Output -->
+                <div id="healerWrapper" class="healer-container glass-container" style="display:none;">
+                    <div class="panel-header">
+                        <h2 class="healer-title">✨ Auto-Healed Patch</h2>
+                    </div>
+                    <pre class="language-python"><code id="healerCode" class="language-python"></code></pre>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Prism JS for syntax highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-go.min.js"></script>
+    <!-- Our Logic -->
+    <script src="script.js"></script>
+</body>
+</html>

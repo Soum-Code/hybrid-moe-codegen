@@ -1,6 +1,12 @@
 # Performance-critical exclusion
 checkpoints/
 data/
+models/
+kaggle_logs*/
+final_aot_moe_adapter_cloud*/
+final_aot_moe_adapter/*.pt
+final_aot_moe_adapter/*.pth
+final_aot_moe_adapter/*.bin
 
 # Python Cache
 __pycache__/
@@ -14,7 +20,11 @@ __pycache__/
 
 # Temporary and local logs
 /tmp/
+proof*.txt
 inspect_ckpt.py
 inspect_tmp.py
 verify_data.py
 MASTER_PROMPT.md
+aot-moe-llama3-trainer.log
+kernel_reboot.lock
+aot_dataset.jsonl
