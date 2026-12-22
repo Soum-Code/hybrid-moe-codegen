@@ -4,12 +4,15 @@ An experiment: can a small code model be taught to write a short plan before it 
 
 **Status: experiment, not maintained.** There is no benchmark score yet, so I make no claim that the plan improves the code.
 
-```mermaid
-graph LR
-    A[Prompt] --> B["&lt;atom&gt; domain"]
-    B --> C["&lt;atom&gt; structure"]
-    C --> D["&lt;atom&gt; syntax"]
-    D --> E["&lt;execution&gt; code"]
+The output is meant to look like this:
+
+```text
+<atom>the kind of code this is</atom>
+<atom>how to structure it</atom>
+<atom>the syntax to use</atom>
+<execution>
+the code
+</execution>
 ```
 
 ## What is in here
