@@ -1,86 +1,48 @@
-# ⚡ Neural Engine 3B (AoT-MoE)
+# Code generation with a LoRA adapter on Qwen2.5-Coder-3B
 
-[![Model Size](https://img.shields.io/badge/Model-3.0B%20Parameters-blueviolet)](https://huggingface.co/Qwen/Qwen2.5-Coder-3B)
-[![Framework](https://img.shields.io/badge/Framework-PyTorch%20%2F%20Transformers-orange)](https://pytorch.org/)
-[![Deployment](https://img.shields.io/badge/Deployment-Google%20Cloud%20Run-blue)](https://cloud.google.com/run)
-[![Architecture](https://img.shields.io/badge/Arch-MoE%20Upcycled-green)](https://arxiv.org/abs/2401.06059)
+An experiment: can a small code model be taught to write a short plan before it writes code? I fine-tuned a LoRA adapter on [Qwen2.5-Coder-3B](https://huggingface.co/Qwen/Qwen2.5-Coder-3B) so that its output starts with `<atom>` planning steps and then gives the code inside `<execution>`.
 
-A state-of-the-art **Reasoning-First** Code Generation Platform built on a 3-Billion parameter Hybrid Mixture of Experts (MoE) architecture. 🏎️🚀🧠
-
-## 🌟 Overview
-
-The **Neural Engine 3B** is designed to solve the "hallucination" problem in small-scale code LLMs by enforcing an **Atom of Thoughts (AoT)** reasoning logic. Before generating any source code, the model synthesizes modular "reasoning atoms" that plan the structure, syntax, and complexity of the task.
-
----
-
-## 🧬 Core Architecture
-
-### **MoE-Upcycled Qwen2.5-Coder**
-- **Neural Backbone**: Qwen2.5-Coder-3B.
-- **Expert Adapter**: LoRA (Low-Rank Adaptation) fine-tuned for XML-tagged reasoning.
-- **Optimization**: NF4 (4-bit) quantization for cost-efficient cloud inference.
-
-### **AoT (Atom of Thoughts) Logic**
-Instead of black-box generation, the engine follows a transparent cognitive loop:
+**Status: experiment, not maintained.** There is no benchmark score yet, so I make no claim that the plan improves the code.
 
 ```mermaid
 graph LR
-    A[User Instruction] --> B[<atom> Identify Domain </atom>]
-    B --> C[<atom> Structural Plan </atom>]
-    C --> D[<atom> Syntax Mapping </atom>]
-    D --> E[<execution> Final Source Code </execution>]
+    A[Prompt] --> B["&lt;atom&gt; domain"]
+    B --> C["&lt;atom&gt; structure"]
+    C --> D["&lt;atom&gt; syntax"]
+    D --> E["&lt;execution&gt; code"]
 ```
 
----
+## What is in here
 
-## 🛰️ Technical Stack
+| Part | Files |
+|---|---|
+| Trained adapter (LoRA, r=16) | `final_aot_moe_adapter/` |
+| Training on Kaggle, on 2,500 code samples | `cloud_injector/train_aot_moe_cloud.py` |
+| API, with 4-bit loading on a GPU and FP32 on a CPU | `api.py` |
+| Streamlit interface | `app.py` |
+| Docker and Cloud Run deployment script | `Dockerfile`, `deploy.ps1` |
 
-- **Deep Learning**: PyTorch, Hugging Face Transformers, PEFT (LoRA).
-- **Backend**: FastAPI (Python), Uvicorn.
-- **Frontend**: Streamlit ("Neural Dark Room" Aesthetic).
-- **Infrastructure**: Docker, Google Cloud Run (us-central1), Kaggle Kernels (SFT).
+## Run it
 
----
+You need Python 3.10+ and about 16 GB of RAM to run on a CPU.
 
-## 🛠️ Installation & Usage
-
-### 1. Requirements
-Ensure you have Python 3.10+ and a minimum of 16Gi RAM for the 3B model (FP32).
-
-### 2. Local Setup
 ```bash
-# Clone the repository
-git clone https://github.com/your-username/neural-engine-3b.git
-cd neural-engine-3b
-
-# Install dependencies
+git clone https://github.com/Soum-Code/hybrid-moe-codegen.git
+cd hybrid-moe-codegen
 pip install -r requirements.txt
 
-# Start the Backend (Reasoning Engine)
-python -m uvicorn api:app --host 0.0.0.0 --port 8000
-
-# Start the Frontend (Neural Dashboard)
-python -m streamlit run app.py
+python -m uvicorn api:app --port 8000
+python -m streamlit run app.py   # in a second terminal
 ```
 
----
+Keep it on your own machine: `/execute` runs the code it is given in a plain subprocess with a 5-second limit. That is not a sandbox.
 
-## 🚀 Cloud Deployment
+## Known limits
 
-The engine is "Cloud-Ready" for **Google Cloud Run**. To launch your own instance within a Firebase/GCP project:
+- **It is not a Mixture of Experts.** The first version of this repo was a small hybrid MoE model, which is where the name comes from. The current model is one LoRA adapter, and the router in `train_aot_moe.py` is defined but never used.
+- **`/generate` ignores the instruction.** It starts the model from `<atom>` alone, so the output doesn't depend on what you ask. `/complete` does use your input.
+- **The planning steps in the training data come from simple rules** (for example, "contains a `for` loop"), not from a model that reasons.
 
-```powershell
-.\deploy.ps1
-```
+## License
 
----
-
-## 🎯 Key Features
-
-- **Neural Synthesis View**: Watch the model's internal reasoning atoms stream in real-time.
-- **Validation Sandbox**: Execute generated code in isolated subprocesses.
-- **Neural Auto-Healer**: Automatically repair syntax errors using the model's self-correction reflex.
-- **MoE Telemetry**: Live metrics for loss convergence and model evaluation.
-
----
-**Neural Engine 3B is the next step in verifiable AI code generation.** 🧬🏁🏆
+[MIT](LICENSE)
